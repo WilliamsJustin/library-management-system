@@ -1,0 +1,6 @@
+# 换行符约定：批处理必须是 CRLF，否则 cmd.exe 解析会错乱（曾导致 start.bat 无法运行）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell 脚本保持 LF
+*.sh text eol=lf

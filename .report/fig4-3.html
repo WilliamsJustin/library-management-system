@@ -1,0 +1,42 @@
+<html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff;}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="880" height="900" viewBox="0 0 880 900">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#9aa5b1"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="210" y="22" width="180" height="40" rx="20.0" ry="20.0" fill="#e8f0fa" stroke="#333" stroke-width="1.4"/><text x="300.0" y="46.7" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="middle">定时任务触发（每 30 秒）</text>
+<polyline points="300,62 300,80" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150.0" y="80" width="300" height="46" rx="5" ry="5" fill="#f5f6f8" stroke="#333" stroke-width="1.4"/><text x="300.0" y="98.2" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">查询 status ∈ {ACTIVE, OVERDUE}</text><text x="300.0" y="116.8" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">且 due_date &lt; 当前时间的借阅记录</text>
+<polyline points="300,126 300,146" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150.0" y="146" width="300" height="40" rx="5" ry="5" fill="#f5f6f8" stroke="#333" stroke-width="1.4"/><text x="300.0" y="170.7" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="middle">逐条遍历借阅记录</text>
+<polyline points="300,186 300,204" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polygon points="300,205.0 410.0,242 300,279.0 190.0,242" fill="#fff6e6" stroke="#333" stroke-width="1.4"/><text x="300" y="246.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12" fill="#1a1a1a" text-anchor="middle">当前状态为 ACTIVE？</text>
+<rect x="575.0" y="208" width="230" height="68" rx="5" ry="5" fill="#fdf6ec" stroke="#333" stroke-width="1.4"/><text x="690.0" y="246.5" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">将借阅状态置为 OVERDUE</text>
+<polyline points="410,242 575.0,242" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="526.4" y="220" width="15.2" height="18" fill="#fff" opacity="0.95"/><text x="530" y="232" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12" fill="#333" text-anchor="middle">是</text>
+<polyline points="690,276 690,300 360,300 360,320" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="300,279 300,306" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="320.4" y="288" width="15.2" height="18" fill="#fff" opacity="0.95"/><text x="324" y="300" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12" fill="#333" text-anchor="middle">否</text>
+<rect x="150.0" y="320" width="300" height="46" rx="5" ry="5" fill="#f5f6f8" stroke="#333" stroke-width="1.4"/><text x="300.0" y="338.2" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">计算逾期分钟数</text><text x="300.0" y="356.8" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">不足 1 分钟按 1 分钟，封顶 1440 分钟</text>
+<polyline points="300,366 300,384" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150.0" y="384" width="300" height="44" rx="5" ry="5" fill="#f5f6f8" stroke="#333" stroke-width="1.4"/><text x="300.0" y="401.2" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">罚款金额 = 0.10 元/分钟 × 逾期分钟数</text><text x="300.0" y="419.8" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">四舍五入保留 2 位小数</text>
+<polyline points="300,428 300,446" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polygon points="300,447.0 410.0,484 300,521.0 190.0,484" fill="#fff6e6" stroke="#333" stroke-width="1.4"/><text x="300" y="488.5" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" fill="#1a1a1a" text-anchor="middle">该借阅已有罚单？</text>
+<rect x="575.0" y="450" width="230" height="68" rx="5" ry="5" fill="#fdf6ec" stroke="#333" stroke-width="1.4"/><text x="690.0" y="479.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle">若为 UNPAID 且金额增大</text><text x="690.0" y="497.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12" font-weight="normal" fill="#1a1a1a" text-anchor="middle">则更新金额（同一罚单不重复建）</text>
+<polyline points="410,484 575.0,484" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="526.4" y="462" width="15.2" height="18" fill="#fff" opacity="0.95"/><text x="530" y="474" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12" fill="#333" text-anchor="middle">是</text>
+<rect x="320.4" y="558" width="15.2" height="18" fill="#fff" opacity="0.95"/><text x="324" y="570" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12" fill="#333" text-anchor="middle">否</text>
+<polyline points="300,521 300,546" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150.0" y="546" width="300" height="62" rx="5" ry="5" fill="#fdeeee" stroke="#333" stroke-width="1.4"/><text x="300.0" y="563.0" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">新建 UNPAID 罚单</text><text x="300.0" y="581.5" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">读者状态置为 RESTRICTED</text><text x="300.0" y="600.0" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">写入逾期通知</text>
+<polyline points="300,608 300,628" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150.0" y="628" width="300" height="40" rx="5" ry="5" fill="#f2f6f9" stroke="#333" stroke-width="1.4"/><text x="300.0" y="652.7" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="middle">逾期结算完成</text>
+<polyline points="300,668 300,690" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#a)"/>
+<rect x="150" y="690" width="500" height="34" rx="5" ry="5" fill="#f4faf4" stroke="#333" stroke-width="1.4"/><text x="400.0" y="711.5" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">② 到期提醒：查询 ACTIVE 且未提醒、due_date ≤ now + 5 分钟的借阅</text>
+<polyline points="400,724 400,744" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150" y="744" width="500" height="40" rx="5" ry="5" fill="#f4faf4" stroke="#333" stroke-width="1.4"/><text x="400.0" y="768.5" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">写入 REMINDER 类型站内消息（含剩余分钟数）</text>
+<polyline points="400,784 400,804" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150" y="804" width="500" height="40" rx="5" ry="5" fill="#f4faf4" stroke="#333" stroke-width="1.4"/><text x="400.0" y="828.5" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="12.5" font-weight="normal" fill="#1a1a1a" text-anchor="middle">置 due_reminder_sent = true，保证只提醒一次</text>
+<polyline points="400,844 400,862" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="330" y="862" width="140" height="36" rx="18.0" ry="18.0" fill="#e8f0fa" stroke="#333" stroke-width="1.4"/><text x="400.0" y="884.7" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="13" font-weight="normal" fill="#1a1a1a" text-anchor="middle">结束</text></svg></body></html>

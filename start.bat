@@ -1,21 +1,77 @@
 @echo off
-cd /d %~dp0
+setlocal EnableDelayedExpansion
+chcp 936 >nul
+cd /d "%~dp0"
 
-if not exist ".env" (
-  echo æç¤ºï¼šæœªæ‰¾åˆ° .envï¼Œå°†ä½¿ç”¨ .env.example ä¸­çš„é»˜è®¤å€¼ã€‚
-  echo å¦‚éœ€è‡ªå®šä¹‰ï¼Œè¯·å…ˆæ‰§è¡Œï¼šcopy .env.example .env
+echo ================================================
+echo    Ñ§Ğ£Í¼Êé½èÔÄÏµÍ³ - Ò»¼üÆô¶¯£¨Docker£©
+echo ================================================
+echo.
+
+where docker >nul 2>nul
+if errorlevel 1 (
+    echo [´íÎó] Î´¼ì²âµ½ docker ÃüÁî¡£
+    echo        ÇëÏÈ°²×° Docker Desktop£¬Æô¶¯ºóÔÙÔËĞĞ±¾½Å±¾¡£
+    goto :fail
 )
 
-echo ==^> æ„å»ºå¹¶å¯åŠ¨ MySQL + åç«¯ + å‰ç«¯...
-docker compose up -d --build
+docker info >nul 2>nul
+if errorlevel 1 (
+    echo [´íÎó] Docker ÊØ»¤½ø³ÌÃ»ÓĞÔËĞĞ¡£
+    echo        ÇëÆô¶¯ Docker Desktop£¬µÈÈÎÎñÀ¸¾¨ÓãÍ¼±êÏÔÊ¾ÔËĞĞÖĞÔÙÊÔ¡£
+    goto :fail
+)
+
+set "COMPOSE="
+docker compose version >nul 2>nul
+if not errorlevel 1 (
+    set "COMPOSE=docker compose"
+) else (
+    docker-compose version >nul 2>nul
+    if not errorlevel 1 set "COMPOSE=docker-compose"
+)
+if not defined COMPOSE (
+    echo [´íÎó] Î´¼ì²âµ½ Docker Compose¡£
+    echo        ÇëÉı¼¶ Docker Desktop£¬»òµ¥¶À°²×° compose ²å¼şºóÖØÊÔ¡£
+    goto :fail
+)
+
+echo [1/3] Ê¹ÓÃµÄÃüÁî£º!COMPOSE!
+echo.
+
+if not exist ".env" (
+    copy /y ".env.example" ".env" >nul
+    echo [2/3] ÒÑ¸ù¾İ .env.example Éú³É .env
+    echo       ÆäÖĞ DB_PASSWORD Ä¬ÈÏÎª change-me£¬½ö¹»±¾µØÑİÊ¾£»
+    echo       ÈçĞè×Ô¶¨Òå£¬Çë±à¼­ .env ºóÖØĞÂÔËĞĞ±¾½Å±¾¡£
+) else (
+    echo [2/3] ÒÑ´æÔÚ .env£¬ÑØÓÃÆäÖĞµÄ DB_PASSWORD¡£
+)
+echo.
+
+echo [3/3] ¹¹½¨²¢Æô¶¯ÈİÆ÷£¬Ê×´ÎĞèÒªÏÂÔØÒÀÀµ£¬Ô¼ 5-10 ·ÖÖÓ...
+!COMPOSE! up -d --build
+if errorlevel 1 (
+    echo.
+    echo [Ê§°Ü] ÈİÆ÷Æô¶¯Ê§°Ü£¬ÏÂÃæÊÇ app ·şÎñ×î½üµÄÈÕÖ¾£º
+    !COMPOSE! logs --tail 40 app
+    goto :fail
+)
 
 echo.
-echo âœ… å¯åŠ¨å®Œæˆï¼ˆé¦–æ¬¡å¯åŠ¨è¯·ç­‰å¾… 30~60 ç§’å®Œæˆå»ºåº“ä¸ç§å­æ•°æ®å†™å…¥ï¼‰ï¼š
-echo   å‰ç«¯:  http://localhost:5173
-echo   åç«¯:  http://localhost:8080/api
-echo   MySQL: localhost:3306  (åº“å school_library)
+echo Æô¶¯Íê³É£¬Ê×´ÎÆô¶¯ÇëµÈ 30-60 ÃëÍê³É½¨¿âÓëÖÖ×ÓÊı¾İĞ´Èë£º
+echo   Ç°¶Ë      http://localhost:5173
+echo   ºó¶Ë      http://localhost:8080/api
+echo   ½Ó¿ÚÎÄµµ  http://localhost:8080/doc.html
+echo   MySQL     localhost:3306   ¿âÃû school_library
+echo   ÕËºÅ      admin1 / student1 / teacher1    ÃÜÂë pass123
 echo.
-echo   é»˜è®¤è´¦å·: admin1 / student1 / teacher1   å¯†ç : pass123
+echo Í£Ö¹£º!COMPOSE! down        Í£Ö¹²¢Çå¿ÕÊı¾İ£º!COMPOSE! down -v
 echo.
-echo åœæ­¢: docker compose down    åœæ­¢å¹¶æ¸…ç©ºæ•°æ®: docker compose down -v
 pause
+exit /b 0
+
+:fail
+echo.
+pause
+exit /b 1

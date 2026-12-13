@@ -39,3 +39,6 @@ Thumbs.db
 backend/target/
 backend/logs/
 backend/uploads/
+
+# 服务器部署脚本（内含连接信息，不入库）
+_deploy/
